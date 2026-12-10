@@ -1,0 +1,145 @@
+// WeaveTV 设计令牌：颜色、间距、圆角、字号、动效的唯一来源。
+// 组件里不要再写死色值，统一引用这里的变量；Element Plus / TDesign 的映射见 elementPlus.scss。
+// ACT: 色彩体系为纯黑白双主题（参照 G:\画布AI\weave-color-tv 的 monochrome 方案），
+// 主色与强调色都是"前景色"本身，靠明度层次区分层级，不引入色相。
+
+html:root {
+  /* 品牌色阶：黑白主题下 primary 即前景色，light-N 由浅到深逐级降低对比度 */
+  --weave-color-primary: #18181b;
+  --weave-color-primary-light-3: #3f3f46;
+  --weave-color-primary-light-5: #52525b;
+  --weave-color-primary-light-7: #a1a1aa;
+  --weave-color-primary-light-8: #d4d4d8;
+  --weave-color-primary-light-9: #f4f4f5;
+  --weave-color-primary-dark-2: #09090b;
+  --weave-color-accent: #18181b;
+  /* 语义色统一灰阶：通过明度与语义变量名区分状态，不引入色相 */
+  --weave-color-success: #3f3f46;
+  --weave-color-warning: #71717a;
+  --weave-color-danger: #18181b;
+  --weave-color-info: #a1a1aa;
+
+  /* “编织”渐变：黑白下只做明度过渡，仅用于强调点缀 */
+  --weave-gradient-brand: linear-gradient(135deg, #18181b 0%, #52525b 55%, #a1a1aa 100%);
+  --weave-gradient-fade: linear-gradient(180deg, rgba(24, 24, 27, 0.12) 0%, rgba(24, 24, 27, 0) 100%);
+
+  /* 间距 */
+  --weave-space-1: 4px;
+  --weave-space-2: 8px;
+  --weave-space-3: 12px;
+  --weave-space-4: 16px;
+  --weave-space-5: 20px;
+  --weave-space-6: 24px;
+  --weave-space-8: 32px;
+  --weave-space-10: 40px;
+  --weave-space-12: 48px;
+  --weave-space-16: 64px;
+
+  /* 圆角 */
+  --weave-radius-sm: 6px;
+  --weave-radius-md: 10px;
+  --weave-radius-lg: 14px;
+  --weave-radius-xl: 20px;
+  --weave-radius-pill: 999px;
+
+  /* 字号与行高 */
+  --weave-fontFamily-base: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --weave-fontFamily-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  --weave-fontSize-xs: 11px;
+  --weave-fontSize-sm: 12px;
+  --weave-fontSize-base: 13px;
+  --weave-fontSize-md: 14px;
+  --weave-fontSize-lg: 16px;
+  --weave-fontSize-xl: 20px;
+  --weave-fontSize-2xl: 26px;
+  --weave-fontSize-3xl: 34px;
+  --weave-lineHeight-tight: 1.25;
+  --weave-lineHeight-base: 1.55;
+  --weave-fontWeight-regular: 400;
+  --weave-fontWeight-medium: 500;
+  --weave-fontWeight-bold: 600;
+
+  /* 动效 */
+  --weave-duration-fast: 120ms;
+  --weave-duration-base: 180ms;
+  --weave-duration-slow: 280ms;
+  --weave-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 层级 */
+  --weave-z-panel: 10;
+  --weave-z-sticky: 100;
+  --weave-z-popover: 2000;
+  --weave-z-dialog: 3000;
+  --weave-z-toast: 4000;
+}
+
+// ACT: 浅色为完整可用主题，不是暗色的降级版；对比度均按 WCAG AA(4.5:1) 校验。
+html:root:not(.dark) {
+  --weave-surface-base: #ffffff;
+  --weave-surface-raised: #ffffff;
+  --weave-surface-sunken: #f4f4f5;
+  --weave-surface-overlay: #ffffff;
+  --weave-surface-hover: #f4f4f5;
+  --weave-surface-active: #e4e4e7;
+
+  --weave-border-subtle: #e4e4e7;
+  --weave-border-strong: #d4d4d8;
+
+  --weave-text-primary: #18181b;
+  --weave-text-secondary: #52525b;
+  --weave-text-tertiary: #71717a;
+  --weave-text-inverse: #ffffff;
+
+  --weave-focus-ring: rgba(24, 24, 27, 0.34);
+  --weave-shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.06);
+  --weave-shadow-md: 0 4px 16px rgba(9, 9, 11, 0.08);
+  --weave-shadow-lg: 0 16px 48px rgba(9, 9, 11, 0.14);
+  --weave-overlay-scrim: rgba(9, 9, 11, 0.45);
+
+  --weave-color-primary: #18181b;
+  --weave-color-primary-light-3: #3f3f46;
+  --weave-color-primary-light-5: #52525b;
+  --weave-color-primary-light-7: #a1a1aa;
+  --weave-color-primary-light-8: #d4d4d8;
+  --weave-color-primary-light-9: #f4f4f5;
+  --weave-color-primary-dark-2: #09090b;
+  --weave-color-accent: #18181b;
+  --weave-gradient-brand: linear-gradient(135deg, #18181b 0%, #52525b 55%, #a1a1aa 100%);
+  --weave-gradient-fade: linear-gradient(180deg, rgba(24, 24, 27, 0.12) 0%, rgba(24, 24, 27, 0) 100%);
+}
+
+// ACT: 暗色沿用参考项目的近黑基底；通过细微明度差区分画布、浮层和交互表面。
+html.dark:root {
+  --weave-surface-base: #07080b;
+  --weave-surface-raised: #0d0f13;
+  --weave-surface-sunken: #050609;
+  --weave-surface-overlay: #111318;
+  --weave-surface-hover: #181b21;
+  --weave-surface-active: #22262e;
+
+  --weave-border-subtle: rgba(255, 255, 255, 0.09);
+  --weave-border-strong: rgba(255, 255, 255, 0.18);
+
+  --weave-text-primary: #f5f5f5;
+  --weave-text-secondary: #a1a1a6;
+  --weave-text-tertiary: #71717a;
+  --weave-text-inverse: #07080b;
+
+  --weave-focus-ring: rgba(245, 245, 245, 0.5);
+  --weave-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --weave-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --weave-shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.6);
+  --weave-overlay-scrim: rgba(0, 0, 0, 0.62);
+
+  // 暗色下 primary 反转为近白，light-N 相应压暗，避免"浅色填充"在深底上过曝
+  --weave-color-primary: #f5f5f5;
+  --weave-color-primary-light-3: #d4d4d8;
+  --weave-color-primary-light-5: #a1a1aa;
+  --weave-color-primary-light-7: #3f3f46;
+  --weave-color-primary-light-8: #27272a;
+  --weave-color-primary-light-9: #18181b;
+  --weave-color-primary-dark-2: #e4e4e7;
+  --weave-color-accent: #f5f5f5;
+  --weave-gradient-brand: linear-gradient(135deg, #f5f5f5 0%, #a1a1a6 55%, #52525b 100%);
+  --weave-gradient-fade: linear-gradient(180deg, rgba(245, 245, 245, 0.14) 0%, rgba(245, 245, 245, 0) 100%);
+}

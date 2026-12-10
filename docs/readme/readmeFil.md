@@ -1,0 +1,522 @@
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=WeaveTV&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="WeaveTV" width="100%" />
+
+<p>
+  <a href="https://github.com/Astonmy/Weave-TV">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="../../README.md">简体中文</a> |
+  <a href="./readmeZhTw.md">繁體中文</a> |
+  <a href="./readmeEn.md">English</a> |
+  <a href="./readmeJa.md">日本語</a> |
+  <a href="./readmeRu.md">Русский</a> |
+  <a href="./readmeVi.md">Tiếng Việt</a> |
+  <a href="./readmeTh.md">ไทย</a>
+  <br />
+  <a href="./readmeKo.md">한국어</a> |
+  <a href="./readmeHi.md">हिन्दी</a> |
+  <a href="./readmeId.md">Bahasa Indonesia</a> |
+  <a href="./readmeMs.md">Bahasa Melayu</a> |
+  <strong>Filipino</strong> |
+  <a href="./readmeBn.md">বাংলা</a> |
+  <a href="./readmeUr.md">اردو</a>
+  <br />
+  <a href="./readmeTa.md">தமிழ்</a> |
+  <a href="./readmeTe.md">తెలుగు</a> |
+  <a href="./readmeMr.md">मराठी</a> |
+  <a href="./readmePa.md">ਪੰਜਾਬੀ</a> |
+  <a href="./readmeAr.md">العربية</a> |
+  <a href="./readmeFa.md">فارسی</a> |
+  <a href="./readmeTr.md">Türkçe</a>
+</p>
+
+> 🌐 **Sinusuportahan ang 22 wika ng interface** · [Tingnan ang mga sinusuportahang wika](#languages)
+
+<div align="center">
+
+<p align="center">
+  <img src="../images/logo.png" alt="Logo ng WeaveTV" width="120" height="120" />
+</p>
+
+<a href="https://git.io/typing-svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=WeaveTV;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=WeaveTV;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" alt="WeaveTV · AI studio para sa maikling drama · Gawing kuwento ang mga ideya" width="600" />
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://github.com/Astonmy/Weave-TV/stargazers">
+    <img src="https://img.shields.io/github/stars/Astonmy/Weave-TV?style=for-the-badge&logo=github" alt="Mga Star" />
+  </a>
+  <a href="../../LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="Lisensyang MIT" />
+  </a>
+  <a href="https://github.com/Astonmy/Weave-TV/releases">
+    <img src="https://img.shields.io/github/v/release/Astonmy/Weave-TV?style=for-the-badge" alt="Release" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/Astonmy/Weave-TV/network/members">
+    <img src="https://img.shields.io/github/forks/Astonmy/Weave-TV?style=for-the-badge&logo=github&color=orange" alt="Mga Fork" />
+  </a>
+  <a href="https://discord.gg/HEjKmpNpAZ">
+    <img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/Astonmy/Weave-TV/issues">
+    <img src="https://img.shields.io/github/issues/Astonmy/Weave-TV?style=for-the-badge&color=F48D73" alt="Issues" />
+  </a>
+  <a href="https://github.com/Astonmy/Weave-TV/graphs/contributors">
+    <img src="https://img.shields.io/github/contributors/Astonmy/Weave-TV?style=for-the-badge&color=2088FF" alt="Mga Nag-aambag" />
+  </a>
+  <a href="https://github.com/Astonmy/Weave-TV/commits">
+    <img src="https://img.shields.io/github/last-commit/Astonmy/Weave-TV?style=for-the-badge&color=blueviolet" alt="Pinakabagong Commit" />
+  </a>
+</p>
+<p align="center">
+  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript2.svg" alt="TypeScript" height="28" />&nbsp;
+  <img src="https://img.shields.io/badge/Bun-1.4.5-14151A?style=for-the-badge&logo=bun&logoColor=white" alt="Bun 1.4.5" />&nbsp;
+  <img src="https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />&nbsp;
+  <img src="https://img.shields.io/badge/Desktop-Electrobun-8257E5?style=for-the-badge" alt="Electrobun" />
+</p>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="Astonmy/Weave-TV | Trendshift HTML Repository Of The Day" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="Astonmy/Weave-TV | Trendshift Vue Repository Of The Day" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="Astonmy/Weave-TV | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="Astonmy/Weave-TV | Trendshift Vue Repository Of The Week" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="Astonmy/Weave-TV | Trendshift HTML Repository Of The Week" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="Astonmy/Weave-TV | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="Astonmy/Weave-TV | Trendshift HTML Repository Of The Month" width="250" height="55" />
+  </a>
+</p>
+
+**Isang open-source na AI platform para sa maiikling drama, animated na komiks, at paggawa ng video**
+
+> 🚀 **Kumpletong paggawa ng maikling drama**: Sumulat ng iskrip, pamahalaan ang mga asset, at bumuo ng mga larawan at video. Ayusin ang buong proseso ng paglikha sa isang walang-hanggang canvas.
+
+</div>
+
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%" align="center">
+        <a href="../images/gStar.png">
+          <img src="../images/gStar.png" alt="Sertipikong AtomGit G-Star No.540 ng WeaveTV" width="100%" />
+        </a>
+      </td>
+      <td width="50%" align="center">
+        <a href="../images/gvp.jpg">
+          <img src="../images/gvp.jpg" alt="Sertipikong Gitee GVP ng WeaveTV" width="100%" />
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<p align="center">
+  <a href="https://github.com/Astonmy/Weave-TV/releases">I-download</a> ·
+  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">Gabay sa Paggamit</a> ·
+  <a href="https://api.weavetv.net/console/plugIn">Pamilihan ng mga Plugin</a> ·
+  <a href="https://api.weavetv.net/">Opisyal na Platform ng mga Modelo</a>
+</p>
+
+<p align="center">
+  📺 <a href="https://www.bilibili.com/video/BV1hbpb6xETF">Video ng pagpapakilala</a> ·
+  <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">Demo ng TrumanMap previs</a>
+</p>
+
+<p align="center">🔥 Ang mga short drama na binuo batay sa WeaveTV ay umabot na sa milyon-milyon, sampu-sampung milyon, at higit 100 milyong views sa Hongguo. <a href="#works">Tingnan ang mga gawa</a></p>
+
+https://github.com/user-attachments/assets/56d81114-7521-454c-9ec9-972567eddda9
+
+---
+
+
+---
+
+## 1. 🌟 Mga Pangunahing Kakayahan
+
+| Kakayahan | Paliwanag |
+| --- | --- |
+| 🎬 **TrumanMap previs** | I-paste ang script: 3D set, storyboard at blocking sa isang click. |
+| 🖼️ **Walang-hanggang canvas** | Script, karakter, eksena at clip na magkakaugnay. |
+| 🎥 **AI video generation** | I-@ ang asset at gumawa kada shot. |
+| 🤖 **AI assistant** | Nagbabasa at nag-e-edit ng canvas; may MCP at A2A. |
+| 🔧 **Kahit anong model** | Built-in na provider, third-party API, lokal na LLM, ComfyUI. |
+| 🧩 **Plugin market** | Mag-install ng node, tool at skill sa isang click. |
+| 🏠 **Lokal na deployment** | Windows, macOS, Linux, Android, Docker. |
+| 🌐 **Maraming wika** | 22 wika ng interface. |
+
+**Daloy**: Script at storyboard → karakter at eksena → 3D previs → video kada shot → edit at download.
+
+### Mga madalas itanong
+
+**Ano ang WeaveTV?** Open-source na platform para sa AI short drama, AI comic at AI video.
+
+**Libre ba?** MIT license at libreng i-self-host; maaaring may bayad ang third-party model API.
+
+**Anong mga model?** Built-in ang Seedance, Seedream, MiniMax, Wan at iba pa; puwede rin ang third-party API, lokal na LLM at ComfyUI. Tingnan ang [gabay](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf).
+
+**Anong mga platform?** Windows, macOS, Linux, Android, pati Docker at server.
+
+<a id="languages"></a>
+
+### Suporta sa maraming wika
+
+Mga sinusuportahang wika: 简体中文, 繁體中文, English, 日本語, Русский, Tiếng Việt, ไทย, 한국어, हिन्दी, Bahasa Indonesia, Bahasa Melayu, Filipino, বাংলা, اردو, தமிழ், తెలుగు, मराठी, ਪੰਜਾਬੀ, العربية, فارسی, Türkçe, Português (Brasil).
+
+---
+
+## 2. 📸 10 Pangunahing Tampok
+
+<a id="trumanmap"></a>
+
+### Tampok 1 | I-paste ang script, may 3D previs agad
+
+Awtomatikong shot at blocking ayon sa linya; live na larawan at subtitle sa monitor. 📺 [Panoorin ang demo](https://www.bilibili.com/video/BV1z4sS6NEA3)
+
+https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
+
+<p align="center">
+  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="WeaveTV · I-paste ang script, may 3D previs agad" width="100%" /></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="WeaveTV · I-paste ang script, may 3D previs agad" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="WeaveTV · I-paste ang script, may 3D previs agad" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 2 | Walang-katapusang water town ng Jiangnan
+
+Pader ng lungsod, kalye, kanal, templo at bundok: higit 1,500 bagay.
+
+<p align="center">
+  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="WeaveTV · Walang-katapusang water town ng Jiangnan" width="100%" /></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="WeaveTV · Walang-katapusang water town ng Jiangnan" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="WeaveTV · Walang-katapusang water town ng Jiangnan" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 3 | 64 handang set + 80,000+ asset
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="WeaveTV · 64 handang set + 80,000+ asset" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="WeaveTV · 64 handang set + 80,000+ asset" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 4 | Panahon, oras at lupain sa isang click
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="WeaveTV · Panahon, oras at lupain sa isang click" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="WeaveTV · Panahon, oras at lupain sa isang click" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="WeaveTV · Panahon, oras at lupain sa isang click" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="WeaveTV · Panahon, oras at lupain sa isang click" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 5 | I-export ang previs diretso sa video
+
+Storyboard, four-view sheet, previs video, animatic at shot list, ibinabalik sa canvas sa isang click.
+
+### Tampok 6 | Walang-hanggang canvas + AI assistant
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="WeaveTV · Walang-hanggang canvas + AI assistant" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="WeaveTV · Walang-hanggang canvas + AI assistant" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 7 | Video mula sa maraming reference
+
+<p align="center">
+  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="WeaveTV · Video mula sa maraming reference" width="100%" /></a>
+</p>
+
+### Tampok 8 | Mga script document at workspace
+
+<p align="center">
+  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="WeaveTV · Mga script document at workspace" width="100%" /></a>
+</p>
+
+### Tampok 9 | Home at asset library
+
+<table>
+  <tr>
+    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="WeaveTV · Home at asset library" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="WeaveTV · Home at asset library" width="100%" /></a></td>
+  </tr>
+</table>
+
+### Tampok 10 | Plugin market
+
+Higit pang plugin sa [web plugin market](https://api.weavetv.net/console/plugIn).
+
+<p align="center">
+  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="WeaveTV · Plugin market" width="100%" /></a>
+</p>
+
+---
+
+## 3. 🚀 Pag-download at Pag-install
+
+### 4.1 Pag-install ng App
+
+| Operating System | GitHub |
+| --- | --- |
+| Windows | [Mga Release](https://github.com/Astonmy/Weave-TV/releases) |
+| macOS | [Mga Release](https://github.com/Astonmy/Weave-TV/releases) |
+| Android ARM64 | [I-download ang APK](https://github.com/Astonmy/Weave-TV/releases/latest) |
+
+ARM64 device lang ang sinusuportahan ng Android app. I-download at i-install ang `weavetv-VERSION-android-arm64.apk` mula sa release page. May kasama itong lokal na Bun backend at maaaring tumakbo nang hiwalay. Maaari ring gamitin ang Koneksyon ng device sa home page para mag-scan ng QR code o manu-manong kumonekta sa computer o backend na may sharing na naka-enable sa lokal na network o internet.
+
+Awtomatikong tinutukoy at ini-install ng Windows installer ang WebView2. Kung agad na nagsasara ang app pagkatapos ng pag-install, manu-manong i-download at i-install ang runtime mula sa [pahina ng pag-download ng WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+Sa macOS (Apple Silicon), i-drag ang WeaveTV papunta sa Applications at buksan ito. Hindi kailangang magpatakbo muna ng mga command sa terminal. Kung may babala sa seguridad ang macOS, sundin ang mga hakbang sa ibaba ayon sa pagkakasunod.
+
+<details>
+<summary><strong>Kung hindi ma-install o mabuksan ang WeaveTV sa macOS</strong></summary>
+
+**1. Payagan ang WeaveTV sa Privacy & Security**
+
+Kung may babalang hindi mapatunayan ang developer o hindi masuri ng Apple kung may mapaminsalang software ang app, subukan munang buksan ang WeaveTV. Pagkatapos, pumunta sa System Settings → Privacy & Security, hanapin ang abisong na-block ang WeaveTV, piliin ang Open Anyway, at kumpirmahin ayon sa mga tagubilin. Tingnan ang [opisyal na gabay ng Apple](https://support.apple.com/zh-cn/102445).
+
+**2. Kung hinaharang pa rin ng quarantine, subukang alisin ang quarantine attribute**
+
+Kapag nakumpirma mong mula sa opisyal na pahina ng release ang app at nasa Applications na ito, patakbuhin ang sumusunod na command sa Terminal at subukang buksan muli. Baguhin ang path kung iba ang pangalan ng app o lokasyon ng pag-install.
+
+```bash
+sudo xattr -rd com.apple.quarantine /Applications/weavetv.app
+```
+
+**3. Huling paraan: pansamantalang payagan ang mga app mula sa kahit anong pinagmulan**
+
+Kung hindi gumana ang unang dalawang paraan at pinagkakatiwalaan mo ang pinagmulan ng app, subukang patakbuhin ang:
+
+```bash
+sudo spctl --master-disable
+```
+
+Pagkatapos, buksan ang System Settings → Privacy & Security. Sa Security, itakda ang “Allow applications downloaded from” sa “Anywhere” kung may ganitong opsyon sa system, at kumpirmahin ayon sa mga tagubilin. Maaaring mag-iba ang mga opsyon at suporta sa command depende sa bersyon ng macOS.
+
+Pinapaluwag nito ang mga paghihigpit sa seguridad para sa lahat ng app. Pagkatapos, inirerekomendang ibalik ang setting sa “App Store and identified developers.”
+
+</details>
+
+Para sa iba pang tagubilin, tingnan ang [Gabay sa Paggamit](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf).
+
+---
+
+### 4.2 Pag-install gamit ang Docker
+
+I-install muna ang Git, [Docker Engine](https://docs.docker.com/engine/install/), at Docker Compose. Sa Windows at macOS, maaaring gamitin ang Docker Desktop sa Linux container mode. Kasama sa repository ang [Dockerfile](../../Dockerfile), [configuration ng Compose](../../compose.yaml), at [mga hindi isinasama sa build](../../.dockerignore). Ginagamit ang Bun 1.4.5 sa pagbuo ng image, at kasama na ang FFmpeg.
+
+<details>
+<summary><strong>Tingnan ang mga hakbang sa pag-install gamit ang Docker</strong></summary>
+
+I-clone ang source code at patakbuhin ang sumusunod sa root ng repository:
+
+```sh
+git clone https://github.com/Astonmy/Weave-TV.git
+cd WeaveTV-app
+docker compose up -d --build
+```
+
+Sa unang build, ini-install ang mga dependency at binubuo ang mga kasamang node, tool, Web, at Server. Pagkatapos magsimula, buksan ang `http://127.0.0.1:3000`. Para sa remote na host, gumamit ng SSH tunnel ayon sa seksyong “Pag-access at Data” sa ibaba. Sa unang pagsisimula, inihahanda ang mga kasamang plugin at ang working directory na `myProject`.
+
+Nakaimbak ang mga setting, plugin, at file ng proyekto sa Docker named volume na `weaveTvData`, na naka-mount sa `/app/data/` sa loob ng container. Kasama sa aktuwal na pangalan ng volume ang prefix ng proyekto sa Compose. Nananatili ang data kapag itinigil o muling binuo ang container. **Huwag gamitin ang `docker compose down -v`: binubura ng command na ito ang data volume.**
+
+```sh
+docker compose logs -f weavetv  # View logs
+docker compose stop             # Stop the service
+docker compose start            # Start it again
+docker compose down             # Remove containers, retaining the data volume
+```
+
+Upang magdagdag ng directory para sa proyekto, piliin ang “Bagong Folder” sa dialog na “Piliin ang Working Directory ng Server”. Maaari ring magpalit ng pangalan at magbura ng mga file at folder sa dialog. Maaari ka ring gumawa ng directory mula sa command line habang tumatakbo ang serbisyo:
+
+```sh
+docker compose exec weavetv mkdir -p /app/data/workspaces/newProject
+```
+
+Para gumawa ng backup, itigil muna ang serbisyo, kopyahin ang data, at pagkatapos ay simulan itong muli:
+
+```sh
+docker compose stop
+docker compose cp weavetv:/app/data ./weavetvBackup
+docker compose start
+```
+
+</details>
+
+---
+
+### 4.3 Pag-install sa Server
+
+Gamitin ang paraang ito upang direktang patakbuhin ang Web at Server sa isang Linux server. Ang halimbawa sa ibaba ay para sa Ubuntu / Debian at sa itinakdang bersyon ng proyekto na [Bun 1.4.5](https://bun.sh/docs/installation).
+
+<details>
+<summary><strong>Tingnan ang mga hakbang sa pag-install sa server</strong></summary>
+
+I-install ang runtime environment:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git curl unzip ffmpeg
+curl -fsSL https://bun.com/install | bash -s "bun-v1.4.5"
+export PATH="$HOME/.bun/bin:$PATH"
+bun --version
+```
+
+I-clone ang source code at simulan ang serbisyo:
+
+```sh
+git clone https://github.com/Astonmy/Weave-TV.git
+cd WeaveTV-app
+bun install --frozen-lockfile
+
+# Build bundled nodes, tools, Web, and Server
+bun run build:server
+mkdir -p data/workspaces/myProject
+bun run start:server
+```
+
+Kapag nakita ang “服务启动成功” (matagumpay na nagsimula ang serbisyo), buksan ang `http://127.0.0.1:3000` sa mismong server. Tumatakbo sa foreground ang command sa itaas; pindutin ang `Ctrl+C` upang ihinto ito. Para awtomatikong magsimula sa pag-boot at mapamahalaan ang proseso, tingnan ang [gabay ng Bun sa deployment gamit ang systemd](https://bun.sh/guides/ecosystem/systemd). Itakda ang working directory sa directory ng repository at gamitin bilang startup command ang buong path ng Bun na sinusundan ng `run start:server`. Gumamit ng account na may pahintulot na magbasa at magsulat sa directory na iyon.
+
+</details>
+
+---
+
+### 4.4 Pag-access at Data
+
+- Kasalukuyang ginagamit ng serbisyo ang nakapirming port na `3000`. Walang hiwalay na pagpapatunay sa pag-login ang web interface at API. Sa pag-install sa server, limitahan ang access sa port `3000` sa pamamagitan ng firewall o security group. Kailangan ng reverse proxy na may authentication para sa pampublikong access.
+- Para sa personal na remote access, patakbuhin ang `ssh -N -L 3000:127.0.0.1:3000 username@server-address` sa sarili mong computer. Panatilihing bukas ang koneksyon at pumunta sa `http://127.0.0.1:3000`. Hindi kailangang ilantad ang port `3000` ng server sa pampublikong internet.
+- Sa direktang pag-install, karaniwang nakaimbak ang mga setting, plugin, at workspace sa directory na `data/` ng repository. Sa Docker, nasa `/app/data/` ang mga ito sa loob ng data volume. Panatilihin ang buong directory kapag naglilipat o gumagawa ng backup. Pagkabukas ng pahina, piliin ang `myProject` sa workspace ng server. Gumawa ng mga subdirectory sa kaukulang `workspaces/` directory para sa iba pang proyekto.
+- Kasama ang system FFmpeg sa dalawang paraan ng pag-install. Kailangan pa ring ilagay sa interface ang mga API key para sa mga serbisyo ng modelo.
+
+---
+
+### 4.5 Deployment sa Cloud
+
+Nagbibigay ang katuwang naming [AI Galaxy (智星云)](https://www.ai-galaxy.com/) ng opisyal na awtorisadong komersyal na WeaveTV image na may handa nang environment. Tingnan ang [gabay na may mga larawan para sa deployment ng image](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1).
+
+---
+
+## 4. 🎬 Halimbawang Gawa
+
+<a id="works"></a>
+
+### Mga Hit na Drama sa Hongguo
+
+🔥 Ang mga short drama na binuo batay sa WeaveTV ay umabot na sa milyon-milyon, sampu-sampung milyon, at higit 100 milyong views sa Hongguo.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="Short drama na 《悍妻进门，扶起一屋软骨头》 na binuo batay sa WeaveTV: 3.5 bilyong views sa Hongguo, 5 bilyon sa lahat ng platform" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="Mga poster ng short drama na binuo batay sa WeaveTV na may milyon-milyon hanggang higit 100 milyong views sa Hongguo" width="100%" />
+</p>
+
+### Mga commercial
+
+<table>
+  <tr>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/fccf8b46-b8ec-46cb-9574-9273cd1ee9e4" controls width="100%"></video></td>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/b345905e-601f-43be-83a5-305f97a29e44" controls width="100%"></video></td>
+  </tr>
+  <tr>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/fc5880aa-6b9c-4717-af0e-e51f15c4fdc6" controls width="100%"></video></td>
+    <td width="50%"><video src="https://github.com/user-attachments/assets/0816e794-f07d-4bc3-89cd-69c67566c3a6" controls width="100%"></video></td>
+  </tr>
+</table>
+
+### Halimbawang short drama
+
+https://github.com/user-attachments/assets/2d9fddac-dfdf-4640-b030-b09d7f7287e9
+
+Ang demo video ay naka-compress na 480p na bersyon.
+
+---
+
+## 5. 👨‍👩‍👧‍👦 Komunidad sa WeChat
+
+I-scan ang QR code upang kontakin ang assistant para sa imbitasyon sa grupo:
+
+<img src="../images/qr.png" alt="QR code ng komunidad ng WeaveTV" height="400"/>
+
+Maaari ring i-click ang icon upang sumali sa Discord:
+
+[![Sumali sa aming Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
+
+O gamitin ang link ng imbitasyon: [https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ)
+
+---
+
+## 6. 💌 Makipag-ugnayan sa Amin
+
+📧 Email: [astonmy0916@gmail.com](mailto:astonmy0916@gmail.com?subject=WeaveTV咨询)
+
+---
+
+## 7. 📜 Lisensya ng Open Source
+
+Ang WeaveTV ay nasa ilalim ng [Lisensyang MIT](../../LICENSE). Nananatiling sakop ng kani-kanilang lisensya at abiso sa copyright ang mga third-party dependency at asset.
+
+[![Kasaysayan ng mga Star ng WeaveTV](https://api.star-history.com/svg?repos=Astonmy/Weave-TV&type=Date)](https://www.star-history.com/#Astonmy/Weave-TV&Date)
+
+> **Sugnay na hindi retroaktibo**: Ang mga gumamit ng mga bersyon bago ang v1.0.8 sa ilalim ng AGPL-3.0 ay patuloy na sakop ng AGPL-3.0. Ang mga bersyong v1.0.8 hanggang v1.1.8 ay patuloy na sakop ng Apache-2.0 at ng karagdagang kasunduan nito. Hindi sakop ng pagbabagong ito sa lisensya ang mga gumagamit na iyon.
+
+---
+
+## 8. 🙏 Pasasalamat
+
+- **Mga katuwang**: 算能云, Tencent Hunyuan 3D, at AI Galaxy (智星云).
+- **Mga nag-aambag sa proyekto**: Salamat sa lahat ng nag-ambag ng code, nagpaunlad ng dokumentasyon, nagbahagi ng mga plugin, at tumulong sa paglutas ng mga problema.
+- **Mga kasapi ng komunidad**: Salamat sa lahat ng patuloy na nagbibigay ng feedback, nagbabahagi ng kanilang mga likha, at sumusuporta sa proyekto.
+
+仰起脸笑的像满月: nag-ambag ng mga computing resource na Codex 20x para sa development.
+Xi'an Zhongxing Digital Intelligence Technology Co., Ltd. (西安中星数字智能科技有限公司): nag-ambag ng paglagda gamit ang Apple certificate.
+
+<p align="center"><sub>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
+
+<div align="center">
+
+Copyright © 2026 北京爱阿科技有限公司
+
+</div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Ibabang bahagi ng WeaveTV" width="100%" />

@@ -1,0 +1,4 @@
+{
+  "buildCommand": "bun run --cwd apps/web build",
+  "outputDirectory": "build/web"
+}

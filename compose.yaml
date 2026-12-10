@@ -1,0 +1,20 @@
+services:
+  weavetv:
+    build:
+      context: .
+      args:
+        WEAVETV_SITE_URL: ${WEAVETV_SITE_URL:-}
+        WEAVETV_CONSOLE_BASE_URL: ${WEAVETV_CONSOLE_BASE_URL:-}
+        WEAVETV_TELEMETRY_URL: ${WEAVETV_TELEMETRY_URL:-}
+    environment:
+      WEAVETV_API_BASE_URL: ${WEAVETV_API_BASE_URL:-}
+      WEAVETV_UPDATE_BASE_URL: ${WEAVETV_UPDATE_BASE_URL:-}
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - weaveTvData:/app/data
+
+volumes:
+  weaveTvData:

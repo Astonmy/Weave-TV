@@ -1,0 +1,121 @@
+// 把 WeaveTV 设计令牌映射到 Element Plus / TDesign 的 CSS 变量。
+// 必须在 element-plus/theme-chalk/dark/css-vars.css 之后加载，才能覆盖其暗色默认值。
+
+html:root {
+  --el-color-primary: var(--weave-color-primary);
+  --el-color-primary-light-3: var(--weave-color-primary-light-3);
+  --el-color-primary-light-5: var(--weave-color-primary-light-5);
+  --el-color-primary-light-7: var(--weave-color-primary-light-7);
+  --el-color-primary-light-8: var(--weave-color-primary-light-8);
+  --el-color-primary-light-9: var(--weave-color-primary-light-9);
+  --el-color-primary-dark-2: var(--weave-color-primary-dark-2);
+
+  --el-color-success: var(--weave-color-success);
+  --el-color-success-light-3: #71717a;
+  --el-color-success-light-5: #a1a1aa;
+  --el-color-success-light-7: #d4d4d8;
+  --el-color-success-light-8: #e4e4e7;
+  --el-color-success-light-9: #f4f4f5;
+  --el-color-success-dark-2: #27272a;
+
+  --el-color-warning: var(--weave-color-warning);
+  --el-color-warning-light-3: #a1a1aa;
+  --el-color-warning-light-5: #d4d4d8;
+  --el-color-warning-light-7: #e4e4e7;
+  --el-color-warning-light-8: #f4f4f5;
+  --el-color-warning-light-9: #fafafa;
+  --el-color-warning-dark-2: #52525b;
+
+  --el-color-danger: var(--weave-color-danger);
+  --el-color-error: var(--weave-color-danger);
+  --el-color-danger-light-3: #52525b;
+  --el-color-error-light-3: #52525b;
+  --el-color-danger-light-5: #71717a;
+  --el-color-error-light-5: #71717a;
+  --el-color-danger-light-7: #a1a1aa;
+  --el-color-error-light-7: #a1a1aa;
+  --el-color-danger-light-8: #d4d4d8;
+  --el-color-error-light-8: #d4d4d8;
+  --el-color-danger-light-9: #e4e4e7;
+  --el-color-error-light-9: #e4e4e7;
+  --el-color-danger-dark-2: #09090b;
+  --el-color-error-dark-2: #09090b;
+
+  --el-color-info: var(--weave-color-info);
+  --el-color-info-light-3: #d4d4d8;
+  --el-color-info-light-5: #e4e4e7;
+  --el-color-info-light-7: #f4f4f5;
+  --el-color-info-light-8: #fafafa;
+  --el-color-info-light-9: #ffffff;
+  --el-color-info-dark-2: #71717a;
+
+  --el-text-color-primary: var(--weave-text-primary);
+  --el-text-color-regular: var(--weave-text-secondary);
+  --el-text-color-secondary: var(--weave-text-secondary);
+  --el-text-color-placeholder: var(--weave-text-tertiary);
+  --el-text-color-disabled: var(--weave-text-tertiary);
+
+  --el-bg-color: var(--weave-surface-base);
+  --el-bg-color-page: var(--weave-surface-sunken);
+  --el-bg-color-overlay: var(--weave-surface-overlay);
+
+  --el-border-color: var(--weave-border-strong);
+  --el-border-color-light: var(--weave-border-subtle);
+  --el-border-color-lighter: var(--weave-border-subtle);
+  --el-border-color-extra-light: var(--weave-border-subtle);
+  --el-border-color-dark: var(--weave-border-strong);
+  --el-border-color-darker: var(--weave-border-strong);
+
+  --el-fill-color: var(--weave-surface-hover);
+  --el-fill-color-light: var(--weave-surface-hover);
+  --el-fill-color-lighter: var(--weave-surface-sunken);
+  --el-fill-color-extra-light: var(--weave-surface-sunken);
+  --el-fill-color-blank: var(--weave-surface-base);
+  --el-fill-color-dark: var(--weave-surface-active);
+  --el-fill-color-darker: var(--weave-surface-active);
+
+  --el-box-shadow: var(--weave-shadow-md);
+  --el-box-shadow-light: var(--weave-shadow-sm);
+  --el-box-shadow-lighter: var(--weave-shadow-sm);
+  --el-box-shadow-dark: var(--weave-shadow-lg);
+  --el-mask-color: var(--weave-overlay-scrim);
+  --el-mask-color-extra-light: transparent;
+
+  --el-font-family: var(--weave-fontFamily-base);
+  --el-font-size-base: var(--weave-fontSize-md);
+  --el-transition-duration: var(--weave-duration-base);
+  --el-transition-duration-fast: var(--weave-duration-fast);
+
+  // TDesign（聊天面板、表单等）跟随同一套色板
+  --td-bg-color-page: var(--weave-surface-sunken);
+  --td-bg-color-container: var(--weave-surface-base);
+  --td-bg-color-container-hover: var(--weave-surface-hover);
+  --td-bg-color-container-active: var(--weave-surface-active);
+  --td-text-color-primary: var(--weave-text-primary);
+  --td-text-color-secondary: var(--weave-text-secondary);
+  --td-text-color-placeholder: var(--weave-text-tertiary);
+  --td-component-border: var(--weave-border-subtle);
+  --td-component-stroke: var(--weave-border-subtle);
+}
+
+// 焦点可见性：键盘导航统一用品牌色描边，鼠标点击不显示（保持界面安静）
+html:root {
+  :focus-visible {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: 2px;
+  }
+
+  .el-button:focus-visible,
+  .el-input__wrapper:focus-within,
+  .el-select__wrapper:focus-within {
+    box-shadow: 0 0 0 3px var(--weave-focus-ring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root {
+    --weave-duration-fast: 0ms;
+    --weave-duration-base: 0ms;
+    --weave-duration-slow: 0ms;
+  }
+}

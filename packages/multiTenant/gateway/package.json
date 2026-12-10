@@ -1,0 +1,16 @@
+{
+  "name": "@weavetv/multi-tenant-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./types": "./types.ts"
+  },
+  "scripts": { "typecheck": "tsc" },
+  "dependencies": {
+    "@weavetv/multi-tenant-models": "workspace:*",
+    "@weavetv/multi-tenant-billing": "workspace:*",
+    "zod": "^4.6.2"
+  }
+}

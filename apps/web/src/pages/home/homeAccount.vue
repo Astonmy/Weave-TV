@@ -1,0 +1,310 @@
+<template>
+  <div class="homeAccount" :class="{ collapsed }">
+    <el-dropdown class="accountDropdown" trigger="click" placement="right-end" popperClass="homeAccountMenu" @command="handleCommand" @visibleChange="(opened: boolean) => { if (opened) refreshBalance(); }">
+      <button class="accountTrigger" type="button" :aria-label="loggedIn ? '账号与余额' : '更多'" :title="loggedIn ? accountName : '更多'" aria-haspopup="menu">
+        <span v-if="loggedIn" class="accountAvatar" aria-hidden="true">{{ accountInitial }}</span>
+        <span v-if="loggedIn" class="accountInfo">
+          <span class="accountName">{{ accountName }}</span>
+          <span v-if="showBalance" class="accountBalance" :title="balanceError || balanceText"><span>余额</span><span>{{ balanceText || '—' }}</span></span>
+        </span>
+        <icon-dots v-else class="moreIcon" :size="18" aria-hidden="true" />
+        <span v-if="!loggedIn" class="moreLabel">更多</span>
+        <icon-chevron-up v-if="loggedIn" class="accountChevron" :size="14" aria-hidden="true" />
+      </button>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <li v-if="loggedIn" class="accountMenuHeader" role="presentation">
+            <span class="accountMenuAvatar" aria-hidden="true">{{ accountInitial }}</span>
+            <span class="accountMenuIdentity">
+              <span class="accountMenuName">{{ accountName }}</span>
+              <span v-if="showBalance" class="accountMenuBalance">{{ balanceError || `余额 ${balanceText || '—'}` }}</span>
+            </span>
+          </li>
+          <el-dropdown-item v-if="loggedIn" class="accountMenuItem" :icon="IconUserCircle" command="account">账号与余额</el-dropdown-item>
+          <el-dropdown-item class="accountMenuItem" :icon="IconSettings" command="settings" :divided="loggedIn">设置</el-dropdown-item>
+          <el-dropdown-item v-if="!publicWeb" class="accountMenuItem" :class="{ connected: deviceHubEnabled || mobileConnection.online === true }" command="deviceLink" :icon="deviceHubEnabled || mobileConnection.mode === 'remote' ? IconDeviceDesktop : IconQrcode">
+            <span>{{ mobileConnectionLabel }}</span>
+          </el-dropdown-item>
+          <el-dropdown-item class="accountMenuItem" :icon="IconBrandGithub" command="github">Github</el-dropdown-item>
+          <el-dropdown-item v-if="loggedIn" class="accountMenuItem" :icon="IconLogout" command="logout" :disabled="loggingOut" divided>退出登录</el-dropdown-item>
+          <el-dropdown-item v-else class="accountMenuItem" :icon="IconLogin" command="account" divided>登录</el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
+    <el-badge v-if="updateDownloading || hasDesktopUpdate" class="updateBadge" isDot :hidden="updateDownloading">
+      <el-button v-if="updateDownloading" class="updateButton" type="primary" plain size="small" loading title="正在下载" aria-label="正在下载" @click="emit('openUpdate')">
+        <span class="updateLabel">{{ updatePercentage === undefined ? "正在下载" : `${updatePercentage}%` }}</span>
+      </el-button>
+      <el-button v-else class="updateButton" type="primary" plain size="small" :icon="IconDownload" title="发现新版本" aria-label="发现新版本" @click="emit('openUpdate')"><span class="updateLabel">新版</span></el-button>
+    </el-badge>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { ElMessage } from "element-plus";
+import { IconBrandGithub, IconDeviceDesktop, IconDownload, IconLogin, IconLogout, IconQrcode, IconSettings, IconUserCircle } from "@tabler/icons-vue";
+import { locale, translate } from "@weavetv/i18n/vue";
+import branding from "@weavetv/branding";
+import type { Login, PreviewData } from "@weavetv/server/channel";
+import http from "@/lib/http";
+import { multiTenantEnabled, saveSettings, settings, weaveTvAccountToken } from "@/stores/settings";
+import { currentUser, publicWeb } from "@/stores/multiTenant";
+import { desktopUpdateAction, desktopUpdateSnapshot, hasDesktopUpdate } from "@/stores/desktopUpdate";
+import { deviceHubEnabled, mobileConnection, mobileConnectionLabel } from "@/lib/mobile";
+
+defineProps<{ collapsed: boolean }>();
+const emit = defineEmits<{ openSettings: []; openAccount: []; openUpdate: []; openDeviceLink: [] }>();
+const loggedIn = computed(() => publicWeb.value ? !!currentUser.value : !!weaveTvAccountToken.value);
+const accountName = computed(() => (publicWeb.value ? currentUser.value?.userName : (settings.value.weaveTvAccount as Partial<Login> | null)?.info?.userName) || translate("未登录"));
+const accountInitial = computed(() => accountName.value.trim().charAt(0).toUpperCase() || "W");
+const showBalance = computed(() => loggedIn.value && (publicWeb.value ? currentUser.value?.role === "user" : !multiTenantEnabled.value));
+const updateDownloading = computed(() => desktopUpdateAction.value === "download"
+  || (!!desktopUpdateSnapshot.value?.updating && !desktopUpdateSnapshot.value.updateReady));
+const updatePercentage = computed(() => {
+  const progress = desktopUpdateSnapshot.value?.updateProgress;
+  return progress?.total ? Math.min(100, Math.floor(progress.received / progress.total * 100)) : undefined;
+});
+const balanceText = ref("");
+const balanceError = ref("");
+const loggingOut = ref(false);
+const moneyFormat = computed(() => new Intl.NumberFormat(locale.value, { style: "currency", currency: "CNY", minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+let controller: AbortController | undefined;
+
+async function refreshBalance() {
+  controller?.abort();
+  if (!showBalance.value || document.hidden) return;
+  const request = new AbortController();
+  controller = request;
+  balanceError.value = "";
+  try {
+    if (publicWeb.value) {
+      const result = await http<{ wallets: { currency: "CNY" | "USD"; balance: string }[] }>({ method: "GET", url: "/api/multiTenant/user/balance", signal: request.signal });
+      if (!request.signal.aborted) balanceText.value = result.wallets.map(wallet => `${wallet.balance} ${wallet.currency}`).join(" / ");
+    } else {
+      const token = weaveTvAccountToken.value;
+      const result = await http<PreviewData>({ method: "GET", url: "/api/channel/account/getPreviewData", signal: request.signal, headers: { Authorization: `Bearer ${token}` } });
+      if (!request.signal.aborted && weaveTvAccountToken.value === token) balanceText.value = moneyFormat.value.format(result.totalPoints);
+    }
+  } catch (error) {
+    if (!request.signal.aborted) balanceError.value = error instanceof Error ? error.message : translate("加载余额失败，请刷新重试");
+  }
+}
+
+async function handleCommand(command: string) {
+  if (command === "settings") emit("openSettings");
+  if (command === "account") emit("openAccount");
+  if (command === "deviceLink") emit("openDeviceLink");
+  if (command === "github") window.open(branding.repoUrl, "_blank", "noopener,noreferrer");
+  if (command !== "logout" || loggingOut.value) return;
+  loggingOut.value = true;
+  try {
+    if (publicWeb.value) {
+      await http({ method: "POST", url: "/api/multiTenant/user/logout" });
+      window.location.reload();
+    } else {
+      const token = weaveTvAccountToken.value;
+      const saved = await saveSettings(() => weaveTvAccountToken.value === token ? { weaveTvAccount: null } : undefined);
+      if (saved) ElMessage.success("已退出登录");
+    }
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : translate("退出登录失败"));
+  } finally {
+    loggingOut.value = false;
+  }
+}
+
+watch([publicWeb, currentUser, weaveTvAccountToken, multiTenantEnabled, locale], () => {
+  controller?.abort();
+  balanceText.value = "";
+  balanceError.value = "";
+  void refreshBalance();
+}, { immediate: true, flush: "sync" });
+window.addEventListener("focus", refreshBalance);
+document.addEventListener("visibilitychange", refreshBalance);
+onBeforeUnmount(() => {
+  controller?.abort();
+  window.removeEventListener("focus", refreshBalance);
+  document.removeEventListener("visibilitychange", refreshBalance);
+});
+</script>
+
+<style lang="scss" scoped>
+.homeAccount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+
+  .accountDropdown { flex: 1; min-width: 0; }
+
+  .accountTrigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--ui-radius);
+    background: transparent;
+    color: var(--el-text-color-primary);
+    font: inherit;
+    font-size: 13px;
+    text-align: start;
+    cursor: pointer;
+
+    .accountAvatar {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f4f4f5, #a1a1aa);
+      color: #18181b;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .accountInfo {
+      display: grid;
+      flex: 1;
+      min-width: 0;
+      gap: 4px;
+
+      .accountName { min-width: 0; overflow: hidden; font-size: 14px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+      .accountBalance { display: flex; align-items: baseline; gap: 6px; min-width: 0; color: var(--el-text-color-secondary); font-size: 12px; font-variant-numeric: tabular-nums; span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+    }
+    .accountChevron, .moreIcon { flex-shrink: 0; color: var(--el-text-color-secondary); }
+    .moreLabel { color: var(--el-text-color-regular); font-size: 14px; }
+    &:hover { background: color-mix(in srgb, var(--el-text-color-primary) 6%, transparent); }
+    &:focus-visible { outline: 2px solid var(--el-color-primary); outline-offset: 2px; }
+  }
+
+  .updateBadge {
+    flex-shrink: 0;
+
+    .updateButton { min-height: 32px; margin: 0; padding-inline: 8px; }
+  }
+
+  &.collapsed {
+    flex-direction: column;
+
+    .accountDropdown { width: 100%; }
+    .accountTrigger {
+      justify-content: center;
+      min-height: 42px;
+      padding: 0;
+      .accountInfo, .moreLabel { display: none; }
+    }
+    .updateLabel { display: none; }
+    .updateBadge .updateButton { width: 42px; min-height: 36px; padding: 0; :deep(.el-icon + span) { margin-left: 0; } }
+  }
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+
+    .accountDropdown { width: 100%; }
+    .accountTrigger {
+      justify-content: center;
+      min-height: 42px;
+      padding: 0;
+      .accountInfo, .moreLabel { display: none; }
+    }
+    .updateLabel { display: none; }
+    .updateBadge .updateButton { width: 42px; min-height: 36px; padding: 0; :deep(.el-icon + span) { margin-left: 0; } }
+  }
+}
+</style>
+
+<style lang="scss">
+.homeAccountMenu {
+  min-width: 240px;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--ui-radius-large);
+  background: rgba(26, 26, 26, 0.96);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 14px 32px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+
+  .el-dropdown-menu {
+    padding: 8px;
+    background: transparent;
+    border: 0;
+  }
+
+  .accountMenuHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 10px;
+  }
+
+  .accountMenuAvatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f4f4f5, #a1a1aa);
+    color: #18181b;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .accountMenuIdentity {
+    display: grid;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .accountMenuName,
+  .accountMenuBalance {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .accountMenuName { color: var(--el-text-color-primary); font-size: 13px; font-weight: 500; }
+  .accountMenuBalance { color: var(--el-text-color-secondary); font-size: 11px; }
+
+  .accountMenuItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: var(--ui-radius);
+    color: var(--el-text-color-regular);
+    font-size: 13px;
+
+    > .el-icon { margin-right: 0; color: var(--el-text-color-secondary); }
+
+    &:not(.is-disabled):hover,
+    &:not(.is-disabled):focus {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--el-text-color-primary);
+
+      > .el-icon { color: var(--el-text-color-primary); }
+    }
+
+    &.connected,
+    &.connected:not(.is-disabled):hover,
+    &.connected:not(.is-disabled):focus {
+      color: var(--el-color-success);
+    }
+
+    &.is-disabled { color: var(--el-text-color-disabled); }
+  }
+
+  .el-dropdown-menu__item--divided {
+    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+</style>
