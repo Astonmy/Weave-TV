@@ -38,6 +38,7 @@ import { decodeTextFile } from "@/lib/documentFormats";
 import type { ThinkingLevel } from "@/lib/modelReasoning";
 
 type AgentOptions = {
+  allowPiExtensions?: boolean;
   prompt: string;
   operation?: "compact";
   attachments?: z.infer<typeof agentAttachmentsSchema>;
@@ -63,6 +64,7 @@ type AgentOptions = {
 
 export async function run(
   {
+    allowPiExtensions = false,
     prompt,
     operation,
     attachments = [],
@@ -118,6 +120,9 @@ export async function run(
   const sessionPath = sessionFile ? (await resolveWorkspacePath(sessionsDir, sessionFile)).path : undefined;
   signal?.throwIfAborted();
   const active = sessionPath ? getActiveAgentSession(sessionPath) : undefined;
+  if (active?.hasPiExtensions && (!allowPiExtensions || scheduled || peerMessage || isMultiTenantEnabled())) {
+    throw Object.assign(new Error(t`仅本机用户可继续使用 Pi 扩展的对话`), { status: 403 });
+  }
   if (scheduled && active) throw Object.assign(new Error("对话正在运行，请选择排队或引导"), { status: 409, code: "EBUSY" });
   if (operation && active) throw Object.assign(new Error("请先停止当前回复"), { status: 409 });
   if ((active && active.runId !== expectedRunId) || (expectedRunId && !active) || active?.signal.aborted) {
@@ -187,6 +192,7 @@ export async function run(
       }
       publish(event);
     };
+    const localPrimaryTurn = allowPiExtensions && !parentFile && !child && !scheduled && !operation && !goalStart && !peerMessage && !isMultiTenantEnabled();
     const active: ActiveAgentSession = {
       runId: runId ?? crypto.randomUUID(), history, send, tools: liveTools,
       signal, scheduled: !!scheduled, queueRevision: 0,
@@ -245,7 +251,8 @@ export async function run(
       : "";
     const resources = await createAgentResources(cwd, tools, undefined, [instructions, scheduled
       ? "本轮由定时任务在后台触发。按任务原有范围执行；需要用户确认、缺少前台画布或其他条件时，在结果中说明具体待办，供用户回到对话处理。"
-      : ""].filter(Boolean).join("\n\n"));
+      : ""].filter(Boolean).join("\n\n"), localPrimaryTurn);
+    active.hasPiExtensions = resources.resourceLoader.getExtensions().extensions.length > 0;
     const resendEntry = resendFrom ? history.getBranch().find((item) => item.id === resendFrom) : undefined;
     if (resendFrom && (resendEntry?.type !== "message" || resendEntry.message.role !== "user")) {
       throw Object.assign(new Error("重发消息不在当前对话中，请重新打开对话"), { status: 400 });
@@ -268,7 +275,6 @@ export async function run(
       model: runtimeModel,
       thinkingLevel: effectiveThinkingLevel,
       sessionManager: history,
-      tools: tools.map((tool) => tool.name),
       customTools: tools.map(tool => ({
         ...tool,
         execute(...args: Parameters<typeof tool.execute>) {

@@ -82,7 +82,8 @@ export default Router().post("/", validateFields(inputSchema.shape), async (req,
     heartbeat = setInterval(() => {
       if (!res.destroyed && !res.writableEnded && !res.writableNeedDrain) res.write("\n");
     }, 20000);
-    await u.agent.run({ ...options, runId, cwd, canvas: bridge?.context, question: questions.context, signal: controller.signal, onCancel: stop }, send);
+    const allowPiExtensions = !u.multiTenant.isEnabled() && u.workspace.isLocalWorkspaceRequest(req);
+    await u.agent.run({ ...options, allowPiExtensions, runId, cwd, canvas: bridge?.context, question: questions.context, signal: controller.signal, onCancel: stop }, send);
     send({ type: "done" });
   } catch (error) {
     if (!res.headersSent) throw error;

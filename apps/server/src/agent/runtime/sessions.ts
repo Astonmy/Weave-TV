@@ -54,6 +54,7 @@ export function getAgentTaskId(entry?: SessionEntry) {
 }
 
 export type ActiveAgentSession = {
+  hasPiExtensions?: boolean;
   runId: string;
   scheduled?: boolean;
   signal: AbortSignal;

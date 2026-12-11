@@ -22,6 +22,7 @@ export default {
       // Hutch 0.30 按此字段选择托管运行时，Electrobun 2.0.7 的配置类型尚未声明该字段。
       version: runtimeInfo.version,
       entrypoint: "apps/desktop/src/bootstrap.ts", minify: true,
+      define: { PI_BUNDLED_NODE: "true" },
       external: ["@silvia-odwyer/photon-node", "@firecrawl/anydoc", "@firecrawl/anydoc-wasm", "just-bash"],
     },
     copy: {
