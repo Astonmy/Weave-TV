@@ -16,6 +16,7 @@ import * as localModelInference from "@/utils/localModel/inference";
 import { processWorkspaceAudio } from "@/utils/localModel/audio/separation";
 import { processWorkspaceImage } from "@/utils/localModel/image/upscale";
 import { previewSubtitleFrame, processWorkspaceVideo } from "@/utils/localModel/video/processing";
+import * as piExtensions from "@/agent/runtime/piExtensions";
 import * as pluginInstall from "@/utils/plugins/install";
 import * as pluginDevelopment from "@/utils/plugins/development";
 import conf, { cleanNodeMenuSettings, removeLegacySettings } from "@/utils/conf";
@@ -65,6 +66,7 @@ export default {
   processWorkspaceImage,
   processWorkspaceVideo,
   previewSubtitleFrame,
+  piExtensions,
   pluginInstall,
   pluginDevelopment,
   conf,

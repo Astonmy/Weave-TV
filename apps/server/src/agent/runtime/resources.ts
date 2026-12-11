@@ -1,6 +1,6 @@
 import { t } from "@/lib/i18n";
 import { readFile } from "@weavetv/file";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { DefaultResourceLoader, SettingsManager, type ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { buildSystemPrompt } from "@/agent/runtime/prompt";
 import { loadAgentSkills } from "@/agent/skills";
@@ -8,7 +8,7 @@ import { resolveWorkspacePath } from "@/utils/workspace/files";
 import { isMemoryEnabled, readDocument } from "@/utils/personalization";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
-import { getEnabledPiExtensionPaths } from "@/agent/runtime/piExtensions";
+import { getEnabledPiExtensionPaths, reportLoadError, validateTools } from "@/agent/runtime/piExtensions";
 
 export async function createAgentResources(cwd: string, tools: ToolDefinition[], settings = SettingsManager.inMemory(), instructions = "", allowPiExtensions = false) {
   const savedPrompt = conf.get("settings", {}).agentSystemPrompt;
@@ -40,18 +40,22 @@ export async function createAgentResources(cwd: string, tools: ToolDefinition[],
     // ACT: 技能正文按需读取；每个会话独立创建 loader，避免 SDK 的会话绑定互相覆盖。
     skillsOverride: () => sdkSkills,
     extensionsOverride: result => {
-      if (result.errors.length) throw new Error(t`Pi 扩展加载失败：${result.errors.map(item => item.error).join("\n")}`);
+      const failed = new Set(result.errors.map(item => basename(item.path, ".ts")));
+      for (const item of result.errors) reportLoadError(basename(item.path, ".ts"), item.error);
       promptTools = [...tools];
-      const reserved = new Set([...tools.map(tool => tool.name), "read", "write", "bash", "edit", "grep", "find", "ls", "powershell"]);
-      for (const extension of result.extensions) {
-        if (!extension.tools.size) throw new Error(t`Pi 扩展没有注册工具：${extension.path}`);
-        for (const { definition } of extension.tools.values()) {
-          if (reserved.has(definition.name)) throw new Error(t`Pi 扩展工具名称冲突：${definition.name}`);
-          reserved.add(definition.name);
-          promptTools.push(definition);
+      const extensions = result.extensions.filter(extension => {
+        const id = basename(extension.path, ".ts");
+        if (failed.has(id)) return false;
+        try {
+          promptTools.push(...validateTools([extension], promptTools.map(tool => tool.name)));
+          reportLoadError(id);
+          return true;
+        } catch (error) {
+          reportLoadError(id, error instanceof Error ? error.message : String(error));
+          return false;
         }
-      }
-      return result;
+      });
+      return { ...result, extensions };
     },
     systemPrompt: "",
     systemPromptOverride: () => [buildSystemPrompt({ systemPrompt, tools: promptTools, skills: skills.skills, platform: getRuntimePlatform().os }), instructions].filter(Boolean).join("\n\n"),
