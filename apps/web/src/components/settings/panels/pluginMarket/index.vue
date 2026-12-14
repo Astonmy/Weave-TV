@@ -27,6 +27,7 @@
           <el-button size="small" nativeType="submit">搜索</el-button>
         </form>
         <div class="marketActions">
+          <el-button v-if="isMarketTab && canManageTools && !multiTenantEnabled" size="small" :icon="IconUpload" @click="piVisible = true">Pi 工具扩展</el-button>
           <el-button
             size="small"
             type="primary"
@@ -76,6 +77,7 @@
       </div>
     </div>
 
+    <piExtensions v-if="piVisible && visible" @close="piVisible = false" />
     <ffmpeg v-if="activeTab === 'mcp' && mcpTab === 'ffmpeg'" :visible />
     <mcpServers v-else-if="activeTab === 'mcp' && mcpTab === 'mcp'" :visible />
     <localModels v-else-if="activeTab === 'mcp' && mcpTab === 'localModels'" :visible />
@@ -370,7 +372,7 @@ import parse from "semver/functions/parse";
 import { computed, defineAsyncComponent, markRaw, onMounted, onBeforeUnmount, ref, watch } from "vue";
 import { IconBox, IconBook, IconTool, IconFileText, IconExternalLink, IconSparkles2, IconUpload, IconCloudUpload, IconShare, IconStar, IconStarFilled, IconLink, IconSettings, IconCopy } from "@tabler/icons-vue";
 import { ElMessage, ElMessageBox } from "element-plus";
-import { weaveTvAccountToken as accountToken } from "@/stores/settings";
+import { multiTenantEnabled, weaveTvAccountToken as accountToken } from "@/stores/settings";
 import http from "@/lib/http";
 import videoPlayer from "@/components/videoPlayer.vue";
 import type { Plugin as MarketPlugin } from "@weavetv/server/channel";
@@ -389,6 +391,8 @@ import a2aSettingsDialog from "./a2aSettingsDialog.vue";
 import type { Plugin, PluginType } from "./types";
 import { installPluginFile } from "../../installPluginFile";
 
+const piExtensions = defineAsyncComponent(() => import("./piExtensions.vue"));
+const piVisible = ref(false);
 const consoleBaseUrl = import.meta.env.weaveTvConsoleBaseUrl;
 const { visible = true } = defineProps<{ visible?: boolean }>();
 // ACT: Agent 插件市场仍在测试，暂时关闭入口。

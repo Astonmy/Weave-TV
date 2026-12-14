@@ -2,6 +2,8 @@
 
 `packages/toolScaffold` 提供构建入口、共享类型与浏览器加载器，`packages/tools/<name>` 保存各工具包。服务端逻辑与可选的 Vue 组件统一打包为一个 `.tool.js`，安装和升级均处理这个文件。工具按需下载的私有资源放在该文件同级的 `pluginResources/<name>/`，卸载工具时一并清理；不要在这里保存工作区源码或用户作品。
 
+本机也可以直接使用兼容 Pi SDK 0.85.1 的单文件工具扩展。在「能力中心 → 插件 → Pi 工具扩展」选择 UTF-8 编码、1 MiB 以内的 `.ts` 文件，再打开该文件的开关。扩展通过 `pi.registerTool()` 注册工具，可以使用 Pi 提供的运行时依赖。启用时会执行扩展代码，因此只启用你信任的源码。下一次本机普通创作对话会加载已启用的工具。停用后，后续对话不再加载该扩展。
+
 每个工具包包含：
 
 - `build.ts`：调用 `createToolConfig(metadata, import.meta.url)`，声明名称、说明、工具包提示词 `prompt` 与 form-create 的纯 JSON 配置规则。
